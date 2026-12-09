@@ -86,6 +86,7 @@ public class PlayerScript : MonoBehaviour
         if (swimDown) moveDir.y -= upDownSpeed;
 
         moveDir.y += gravity * Time.deltaTime;
+
         controller.Move(moveDir * Time.deltaTime);
 
         anim.SetBool("IsSwimming", moveInput.magnitude > 0.1f);
