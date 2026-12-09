@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public delegate void WorldStateChange(float newWorldState); // avisarnos cada ves que cambie de estado world
 public class WorldManager : MonoBehaviour
