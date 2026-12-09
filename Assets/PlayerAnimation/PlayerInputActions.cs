@@ -232,7 +232,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""id"": ""aa7f731e-ebaf-429b-b3dd-262c3ed654d5"",
                     ""path"": ""<Mouse>/delta"",
                     ""interactions"": """",
-                    ""processors"": ""InvertVector2(invertX=false)"",
+                    ""processors"": ""InvertVector2"",
                     ""groups"": """",
                     ""action"": ""Look"",
                     ""isComposite"": false,

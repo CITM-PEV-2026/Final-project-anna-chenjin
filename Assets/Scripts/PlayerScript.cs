@@ -4,26 +4,39 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerScript : MonoBehaviour
 {
-    public float swimSpeed = 8f;
-    public float upDownSpeed = 3f;
-    public float lookSensitivity = 0.2f;
+    // Parametros Natacion:
+    public float swimSpeed = 11f;
+    public float upDownSpeed = 4f;
+    public float lookSensitivity = 0.08f;
     public float gravity = -0.5f;
 
+    // Referencia Camara:
+    public Transform followCam;
+
+    // Referencia Animacion:
     public Animator anim;
 
+    // Referencia Movimiento:
     private CharacterController controller;
     private Vector2 moveInput;
     private Vector2 lookInput;
     private bool swimUp;
     private bool swimDown;
+
+    // Referencia Visualizacion:
     private float pitch;
     private float yaw;
+    private const float pitchClamMin = -30f; // Min Vertical
+    private const float pitchClampMax = 70f; // Max Vertical
+    private const float yawClamMin = -80f; // Min Horizontal
+    private const float yawClamMax = 80f; // Max Horizontal
 
     void Awake()
     {
         controller = GetComponent<CharacterController>();
         Cursor.lockState = CursorLockMode.Locked;
-        yaw = transform.eulerAngles.y;
+        yaw = 0f; // Configurar que al inicial la camara se situa detras del Player
+        pitch = followCam.localEulerAngles.x;
     }
 
     public void OnMove(InputAction.CallbackContext ctx)
@@ -55,10 +68,16 @@ public class PlayerScript : MonoBehaviour
 
     void Update()
     {
-        yaw += lookInput.x * lookSensitivity;
-        pitch -= lookInput.y * lookSensitivity;
-        pitch = Mathf.Clamp(pitch, -80f, 80f);
-        transform.rotation = Quaternion.Euler(pitch, yaw, 0);
+        // Para que la camara gire independientemente
+        yaw -= lookInput.x * lookSensitivity;
+        pitch += lookInput.y * lookSensitivity;
+
+
+        // Limitar los angulos hor y ver
+        yaw = Mathf.Clamp(yaw, yawClamMin, yawClamMax);
+        pitch = Mathf.Clamp(pitch, pitchClamMin, pitchClampMax);
+
+        followCam.localRotation = Quaternion.Euler(pitch, yaw, 0);
 
         Vector3 moveDir = transform.right * moveInput.x + transform.forward * moveInput.y;
         moveDir *= swimSpeed;
