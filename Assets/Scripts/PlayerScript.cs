@@ -35,7 +35,8 @@ public class PlayerScript : MonoBehaviour
     void Awake()
     {
         controller = GetComponent<CharacterController>();
-        Cursor.lockState = CursorLockMode.Locked;
+        // Dejamos el ratón libre al empezar para poder pulsar I Agree
+        Cursor.lockState = CursorLockMode.None;
         yaw = 0f; // Configurar que al inicial la camara se situa detras del Player
         pitch = followCam.localEulerAngles.x;
     }
@@ -69,6 +70,9 @@ public class PlayerScript : MonoBehaviour
 
     void Update()
     {
+        // Si el juego está pausado (panel de instrucciones abierto), no hacer nada
+        if (Time.timeScale == 0f) return;
+
         // Para que la camara gire independientemente
         yaw -= lookInput.x * lookSensitivity;
         pitch += lookInput.y * lookSensitivity;

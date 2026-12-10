@@ -45,6 +45,9 @@ public class PlayerInteraction : MonoBehaviour
         // Cambiar al UI, solo permite Q/E
         _playerInput.SwitchCurrentActionMap("UI");
 
+        // Oculta el texto de aviso superior al abrir el panel central
+        UIManager.Instance.ClearWarning();
+       
         // Llamar al UIManager
         UIManager.Instance.ShowFishQuestionPanel(true);
     }
@@ -66,6 +69,24 @@ public class PlayerInteraction : MonoBehaviour
         if (blockPlayerMovement)
         {
             CloseInteractionDialog();
+        }
+    }
+
+    // Llamar cuando el jugador se acerca a los peces (antes de tocarlos)
+    public void OnFishApproached()
+    {
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.ShowWarning("Look! There are some fish, let's go play with them!");
+        }
+    }
+
+    // Llamar cuando el jugador se aleja de los peces
+    public void OnFishLeft()
+    {
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.ClearWarning();
         }
     }
 }

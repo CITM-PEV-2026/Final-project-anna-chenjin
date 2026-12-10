@@ -43,11 +43,51 @@ public class UIManager : MonoBehaviour
         WorldManager.Instance.OnWorldStateChanged += RefreshHudByWorldValue;
     }
 
+    private void OnEnable()
+    {
+        if (WorldManager.Instance != null)
+        {
+            WorldManager.Instance.OnWorldStateChanged += HandleWorldStateChanged;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (WorldManager.Instance != null)
+        {
+            WorldManager.Instance.OnWorldStateChanged -= HandleWorldStateChanged;
+        }
+    }
+
+    // Este método se ejecuta automáticamente cada vez que cambia worldState (-1 a 1)
+    private void HandleWorldStateChanged(float newWorldState)
+    {
+        if (newWorldState <= -0.3f)
+        {
+            UpdateWorldStateUI("Dystopian");
+            UpdatePollutionLevel(3);
+        }
+        else if (newWorldState >= 0.3f)
+        {
+            UpdateWorldStateUI("Utopian");
+            UpdatePollutionLevel(1);
+        }
+        else
+        {
+            UpdateWorldStateUI("Neutral");
+            UpdatePollutionLevel(2);
+        }
+    }
+
     // Esta función se asignará al botón "I Agree"
     public void OnAgreeButtonClicked()
     {
         instructionsPanel.SetActive(false); // Oculta la tarjeta
         Time.timeScale = 1f;                // Reanuda/empieza el juego
+
+        // Bloqueamos el ratón para controlar la cámara del jugador al nadar
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     // Actualiza el texto de la izquierda (Utopian / Neutral / Dystopian)
