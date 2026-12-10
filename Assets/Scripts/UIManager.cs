@@ -8,6 +8,9 @@ public class UIManager : MonoBehaviour
     [Header("Panel de Instrucciones")]
     public GameObject instructionsPanel;
 
+    [Header("Panel pregunta peces")]
+    public GameObject FishQuestionPanel;
+
     [Header("Textos del HUD (en inglés)")]
     public TextMeshProUGUI worldStateText;   // Izquierda: Utopian, Neutral, Dystopian
     public TextMeshProUGUI warningText;      // Centro: Avisos al jugador
@@ -28,10 +31,16 @@ public class UIManager : MonoBehaviour
         instructionsPanel.SetActive(true);
         Time.timeScale = 0f;
 
+        // Al inicial la ventana de interacion esta ocultada
+        if (FishQuestionPanel != null)
+            FishQuestionPanel.SetActive(false);
+
         // Valores iniciales por defecto
         UpdateWorldStateUI("Neutral");
         UpdatePollutionLevel(1);
         ClearWarning();
+
+        WorldManager.Instance.OnWorldStateChanged += RefreshHudByWorldValue;
     }
 
     // Esta función se asignará al botón "I Agree"
@@ -64,5 +73,41 @@ public class UIManager : MonoBehaviour
     public void ClearWarning()
     {
         warningText.text = "";
+    }
+
+    public void ShowFishQuestionPanel(bool visible)
+    {
+        if (FishQuestionPanel != null)
+        {
+            FishQuestionPanel.SetActive(visible);
+        }
+    }
+    void RefreshHudByWorldValue(float worldValue)
+    {
+        // worldValue: -1 Distopia | 0 Neutre | +1 Utopia
+        if (worldValue > 0.35f)
+        {
+            UpdateWorldStateUI("Utopian");
+            UpdatePollutionLevel(1);
+        }
+        else if (worldValue < -0.35f)
+        {
+            UpdateWorldStateUI("Dystopian");
+            UpdatePollutionLevel(3);
+        }
+        else
+        {
+            UpdateWorldStateUI("Neutral");
+            UpdatePollutionLevel(2);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        // Dejar de suscribir para evitar fugas de memoria
+        if (WorldManager.Instance != null)
+        {
+            WorldManager.Instance.OnWorldStateChanged -= RefreshHudByWorldValue;
+        }
     }
 }
