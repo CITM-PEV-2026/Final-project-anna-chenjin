@@ -9,6 +9,7 @@ public class PlayerScript : MonoBehaviour
     public float upDownSpeed = 4f;
     public float lookSensitivity = 0.08f;
     public float gravity = -0.5f;
+    public float minDistanceToGround = 0.6f; // Distancia minima para no atrevesar el suelo
 
     // Referencia Camara:
     public Transform followCam;
@@ -86,6 +87,20 @@ public class PlayerScript : MonoBehaviour
         if (swimDown) moveDir.y -= upDownSpeed;
 
         moveDir.y += gravity * Time.deltaTime;
+
+        // Funcion para evitar recorte de jugador co el suelo
+        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, minDistanceToGround))
+        {
+            if (hit.collider.CompareTag("Ground"))
+            {
+                // Si toca el suelo deja de bajar
+                if (moveDir.y < 0)
+                {
+                    moveDir.y = 0;
+                }
+            }
+        }
+        Debug.DrawRay(transform.position, Vector3.down * minDistanceToGround, Color.red);
 
         controller.Move(moveDir * Time.deltaTime);
 
