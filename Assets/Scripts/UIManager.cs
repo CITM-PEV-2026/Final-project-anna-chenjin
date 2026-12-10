@@ -134,7 +134,7 @@ public class UIManager : MonoBehaviour
         {
             UpdateWorldStateUI("Dystopian");
             UpdatePollutionLevel(3);
-        }
+        } 
         else
         {
             UpdateWorldStateUI("Neutral");
