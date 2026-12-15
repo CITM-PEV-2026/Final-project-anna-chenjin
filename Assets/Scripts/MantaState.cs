@@ -2,35 +2,45 @@ using UnityEngine;
 
 public class MantaState : MonoBehaviour
 {
-    public GameObject MantaNormal;
-    public GameObject MantaBad;
+    public GameObject neutralObj;
+    public GameObject utopiaObj;
+    public GameObject distopiaObj;
+
+    public float thresholdUtopia = 1f;    // Cambiar state
+    public float thresholdDistopia = -1f; // Cambiar state
 
     private void Start()
     {
-        ChangeManta(WorldManager.Instance.worldState);
-
-        WorldManager.Instance.OnWorldStateChanged += ChangeManta;
+        UpdateCreatureVisual(WorldManager.Instance.worldState);
+        WorldManager.Instance.OnWorldStateChanged += UpdateCreatureVisual;
     }
 
     private void OnDestroy()
     {
         if (WorldManager.Instance != null)
         {
-            WorldManager.Instance.OnWorldStateChanged -= ChangeManta;
+            WorldManager.Instance.OnWorldStateChanged -= UpdateCreatureVisual;
         }
     }
 
-    public void ChangeManta(float newWorldState)
+    private void UpdateCreatureVisual(float state)
     {
-        if (newWorldState <= -0.99f)
+        // tancar
+        neutralObj?.SetActive(false);
+        utopiaObj?.SetActive(false);
+        distopiaObj?.SetActive(false);
+
+        if (state >= thresholdUtopia)
         {
-            MantaNormal.SetActive(false);
-            MantaBad.SetActive(true);
+            utopiaObj?.SetActive(true);
+        }
+        else if (state <= thresholdDistopia)
+        {
+            distopiaObj?.SetActive(true);
         }
         else
         {
-            MantaNormal.SetActive(true);
-            MantaBad.SetActive(false);
+            neutralObj?.SetActive(true);
         }
     }
 }

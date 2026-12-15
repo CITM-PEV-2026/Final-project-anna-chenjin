@@ -46,8 +46,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79c614e1a71cd5d428788b92f4122984, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MantaState
-  MantaNormal: {fileID: 7490994764766020231}
-  MantaBad: {fileID: 8516558924952483775}
+  neutralObj: {fileID: 7490994764766020231}
+  utopiaObj: {fileID: 7490994764766020231}
+  distopiaObj: {fileID: 8516558924952483775}
+  thresholdUtopia: 1
+  thresholdDistopia: -1
 --- !u!1001 &1674082032210358976
 PrefabInstance:
   m_ObjectHideFlags: 0

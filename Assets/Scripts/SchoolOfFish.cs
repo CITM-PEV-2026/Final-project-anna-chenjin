@@ -10,10 +10,12 @@ public class SchoolOfFish : MonoBehaviour
     // Parametros de dispersion
     public float scatterForce = 6f;
     public float scatterDuration = 2.8f;
+    public float maxScatterSpeed = 7f; // Limite velocidad para que no salgan disparados
 
     private bool isScattered = false;
     private float scatterTimer;
     private Vector3[] originalLocalPositions;
+    private Quaternion[] originalLocalRotations; // Guardar rotacion original de cada pez
     private Rigidbody[] fishRbs;
 
     void Awake()
@@ -25,17 +27,21 @@ public class SchoolOfFish : MonoBehaviour
         }
 
         originalLocalPositions = new Vector3[allFishes.Length];
+        originalLocalRotations = new Quaternion[allFishes.Length];
         fishRbs = new Rigidbody[allFishes.Length];
 
         for (int i = 0; i < allFishes.Length; i++)
         {
             originalLocalPositions[i] = allFishes[i].localPosition;
+            originalLocalRotations[i] = allFishes[i].localRotation;
             fishRbs[i] = allFishes[i].GetComponent<Rigidbody>();
             if (fishRbs[i] == null)
             {
                 fishRbs[i] = allFishes[i].gameObject.AddComponent<Rigidbody>();
             }
             fishRbs[i].useGravity = false;
+            fishRbs[i].linearDamping = 1.2f; // Amortiguacion para parar mas natural
+            fishRbs[i].angularDamping = 1.5f;
         }
     }
 
@@ -57,7 +63,7 @@ public class SchoolOfFish : MonoBehaviour
         {
             Debug.Log("When a player enters the trigger area for a school of fish, they can interact with it.");
             PlayerInteraction playerInteraction = other.GetComponent<PlayerInteraction>();
-            if (playerInteraction != null)
+            if (playerInteraction != null && playerInteraction.currentFishGroup == null)
             {
                 playerInteraction.OpenInteractionDialog(this);
             }
@@ -77,7 +83,7 @@ public class SchoolOfFish : MonoBehaviour
         }
     }
 
-    // Si decide molestar, los peces se separan y se modifica el parametro de world -
+    // Si decide molestar, los peces se separan
     public void DisturbFish()
     {
         if (isScattered) return;
@@ -90,17 +96,17 @@ public class SchoolOfFish : MonoBehaviour
             Vector3 randomDir = Random.insideUnitSphere;
             randomDir.y *= 0.3f;
             fishRbs[i].AddForce(randomDir * scatterForce, ForceMode.Impulse);
+            if (fishRbs[i].linearVelocity.magnitude > maxScatterSpeed)
+            {
+                fishRbs[i].linearVelocity = fishRbs[i].linearVelocity.normalized * maxScatterSpeed;
+            }
         }
-
-        // Modificar el estado de mundo
-        WorldManager.Instance.ModifyWorldState(-0.4f);
     }
 
-    // Si decide no molestar, los peces no se separan y se modifica el parametro de world +
+    // Si decide no molestar, los peces no se separan
     public void RespectFish()
     {
-        Debug.Log("Choosing not to disturb the school of fish\"");
-        WorldManager.Instance.ModifyWorldState(0.3f);
+        Debug.Log("Choosing not to disturb the school of fish");
     }
 
     void ResetFishPosition()
@@ -109,7 +115,7 @@ public class SchoolOfFish : MonoBehaviour
         for (int i = 0; i < allFishes.Length; i++)
         {
             allFishes[i].localPosition = originalLocalPositions[i];
-            allFishes[i].localRotation = Quaternion.identity;
+            allFishes[i].localRotation = originalLocalRotations[i]; // Recuperar rotacion original
             fishRbs[i].linearVelocity = Vector3.zero;
         }
     }

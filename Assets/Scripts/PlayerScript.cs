@@ -11,6 +11,9 @@ public class PlayerScript : MonoBehaviour
     public float gravity = -0.5f;
     public float minDistanceToGround = 0.6f; // Distancia minima para no atrevesar el suelo
 
+    // Referencia PlayerActionmap:
+    public PlayerInteraction playerInteraction;
+
     // Referencia Camara:
     public Transform followCam;
 

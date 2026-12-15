@@ -35,12 +35,9 @@ public class UIManager : MonoBehaviour
         if (FishQuestionPanel != null)
             FishQuestionPanel.SetActive(false);
 
-        // Valores iniciales por defecto
-        UpdateWorldStateUI("Neutral");
-        UpdatePollutionLevel(1);
+        // Inicial HUD
+        RefreshAllWorldUI();
         ClearWarning();
-
-        WorldManager.Instance.OnWorldStateChanged += RefreshHudByWorldValue;
     }
 
     private void OnEnable()
@@ -59,57 +56,48 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    // Este método se ejecuta automáticamente cada vez que cambia worldState (-1 a 1)
     private void HandleWorldStateChanged(float newWorldState)
     {
-        if (newWorldState <= -0.3f)
-        {
-            UpdateWorldStateUI("Dystopian");
-            UpdatePollutionLevel(3);
-        }
-        else if (newWorldState >= 0.3f)
-        {
-            UpdateWorldStateUI("Utopian");
-            UpdatePollutionLevel(1);
-        }
-        else
-        {
-            UpdateWorldStateUI("Neutral");
-            UpdatePollutionLevel(2);
-        }
+        RefreshAllWorldUI();
+    }
+
+    private void RefreshAllWorldUI()
+    {
+        if (WorldManager.Instance == null) return;
+
+        string label = WorldManager.Instance.GetCurrentWorldLabel();
+        int pollutionLvl = WorldManager.Instance.GetPollutionLevel();
+
+        UpdateWorldStateUI(label);
+        UpdatePollutionLevel(pollutionLvl);
     }
 
     // Esta función se asignará al botón "I Agree"
     public void OnAgreeButtonClicked()
     {
-        instructionsPanel.SetActive(false); // Oculta la tarjeta
-        Time.timeScale = 1f;                // Reanuda/empieza el juego
+        instructionsPanel.SetActive(false);
+        Time.timeScale = 1f;
 
-        // Bloqueamos el ratón para controlar la cámara del jugador al nadar
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
-    // Actualiza el texto de la izquierda (Utopian / Neutral / Dystopian)
     public void UpdateWorldStateUI(string stateName)
     {
         worldStateText.text = $"World State: {stateName}";
     }
 
-    // Actualiza el texto de la derecha (Nivel 1 a 3)
     public void UpdatePollutionLevel(int level)
     {
-        level = Mathf.Clamp(level, 1, 3); // Asegura que siempre esté entre 1 y 3
+        level = Mathf.Clamp(level, 1, 3);
         pollutionText.text = $"Pollution Level: {level} / 3";
     }
 
-    // Muestra un aviso en el centro superior
     public void ShowWarning(string message)
     {
         warningText.text = message;
     }
 
-    // Limpia el aviso del centro
     public void ClearWarning()
     {
         warningText.text = "";
@@ -122,32 +110,12 @@ public class UIManager : MonoBehaviour
             FishQuestionPanel.SetActive(visible);
         }
     }
-    void RefreshHudByWorldValue(float worldValue)
-    {
-        // worldValue: -1 Distopia | 0 Neutre | +1 Utopia
-        if (worldValue > 0.35f)
-        {
-            UpdateWorldStateUI("Utopian");
-            UpdatePollutionLevel(1);
-        }
-        else if (worldValue < -0.35f)
-        {
-            UpdateWorldStateUI("Dystopian");
-            UpdatePollutionLevel(3);
-        } 
-        else
-        {
-            UpdateWorldStateUI("Neutral");
-            UpdatePollutionLevel(2);
-        }
-    }
 
     private void OnDestroy()
     {
-        // Dejar de suscribir para evitar fugas de memoria
         if (WorldManager.Instance != null)
         {
-            WorldManager.Instance.OnWorldStateChanged -= RefreshHudByWorldValue;
+            WorldManager.Instance.OnWorldStateChanged -= HandleWorldStateChanged;
         }
     }
 }

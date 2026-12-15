@@ -16,22 +16,27 @@ public class PlayerInteraction : MonoBehaviour
         _playerInput = GetComponent<PlayerInput>();
     }
 
-    // Q como Yes
+    // Q como Yes, worldState +=0.5
     public void OnSelectYes(InputAction.CallbackContext ctx)
     {
         if (!ctx.performed) return;
         if (currentFishGroup == null) return;
 
-        // Ejecutar la logica de interrupcion
+        // Modificar worldstate
+        WorldManager.Instance.ModifyWorldState(0.5f);
+
         currentFishGroup.DisturbFish();
         CloseInteractionDialog();
     }
 
-    // E como No
+    // E como No, worldState -=0.5
     public void OnSelectNo(InputAction.CallbackContext ctx)
     {
         if (!ctx.performed) return;
         if (currentFishGroup == null) return;
+
+        // Modificar worldstate
+        WorldManager.Instance.ModifyWorldState(-0.5f);
 
         currentFishGroup.RespectFish();
         CloseInteractionDialog();
@@ -47,9 +52,13 @@ public class PlayerInteraction : MonoBehaviour
 
         // Oculta el texto de aviso superior al abrir el panel central
         UIManager.Instance.ClearWarning();
-       
         // Llamar al UIManager
         UIManager.Instance.ShowFishQuestionPanel(true);
+
+        // Mostrar Cursor
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+
     }
 
     // Cuando el jugador acaba de decidir puede seguir moviendo
@@ -61,6 +70,10 @@ public class PlayerInteraction : MonoBehaviour
         _playerInput.SwitchCurrentActionMap("Player");
 
         UIManager.Instance.ShowFishQuestionPanel(false);
+
+        // Esconder Cursor
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     // Si el jugador se va de la zona interacion deja de poder interactuar con los peces
@@ -84,6 +97,7 @@ public class PlayerInteraction : MonoBehaviour
     // Llamar cuando el jugador se aleja de los peces
     public void OnFishLeft()
     {
+        CancelInteraction();
         if (UIManager.Instance != null)
         {
             UIManager.Instance.ClearWarning();
