@@ -10,27 +10,53 @@ public class WorldObjectState : MonoBehaviour
     public float thresholdDystopia = -1f; // Cambiar state distopia
 
     // Transition:
-    private float transitionDuration = 2f;
+    //private float transitionDuration = 2f;
 
-    private void OnEnable()
+    private WorldManager worldManager;
+
+    private void Start()
     {
-        if (WorldManager.Instance != null)
+        worldManager = WorldManager.Instance;
+
+        if (worldManager == null)
         {
-            WorldManager.Instance.OnWorldStateChanged += UpdateObjectState;
-            UpdateObjectState(WorldManager.Instance.WorldState);
+            Debug.LogError("WorldManager no existe en la escena: " + gameObject.name);
+            return;
         }
+
+        worldManager.OnWorldStateChanged += UpdateObjectState;
+
+        // Aplicar el estado inicial
+        UpdateObjectState(worldManager.WorldState);
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
-        if (WorldManager.Instance != null)
+        if (worldManager != null)
         {
-            WorldManager.Instance.OnWorldStateChanged -= UpdateObjectState;
+            worldManager.OnWorldStateChanged -= UpdateObjectState;
         }
     }
+    //private void OnEnable()
+    //{
+    //    if (WorldManager.Instance != null)
+    //    {
+    //        WorldManager.Instance.OnWorldStateChanged += UpdateObjectState;
+    //        UpdateObjectState(WorldManager.Instance.WorldState);
+    //    }
+    //}
+
+    //private void OnDisable()
+    //{
+    //    if (WorldManager.Instance != null)
+    //    {
+    //        WorldManager.Instance.OnWorldStateChanged -= UpdateObjectState;
+    //    }
+    //}
 
     private void UpdateObjectState(float worldState)
     {
+        Debug.Log(gameObject.name + " recibe WorldState: " + worldState);
         if (worldState >= thresholdUtopia)
         {
             ApplyPositiveState();
@@ -45,21 +71,21 @@ public class WorldObjectState : MonoBehaviour
         }
     }
 
-    protected virtual void ApplyPositiveState()
+    private void ApplyPositiveState()
     {
         neutralObj.SetActive(false);
         utopiaObj.SetActive(true);
         distopiaObj.SetActive(false);
     }
 
-    protected virtual void ApplyNegativeState()
+    private void ApplyNegativeState()
     {
         neutralObj.SetActive(false);
         utopiaObj.SetActive(false);
         distopiaObj.SetActive(true);
     }
 
-    protected virtual void ApplyNeutralState()
+    private void ApplyNeutralState()
     {
         neutralObj.SetActive(true);
         utopiaObj.SetActive(false);

@@ -293,8 +293,8 @@ MonoBehaviour:
   m_ActionsAsset: {fileID: -944628639613478452, guid: 5fc9049e7b498b84993daec6a5b90351, type: 3}
   m_PointAction: {fileID: 1662110710421406228, guid: 5fc9049e7b498b84993daec6a5b90351, type: 3}
   m_MoveAction: {fileID: 3819933476813464072, guid: 5fc9049e7b498b84993daec6a5b90351, type: 3}
-  m_SubmitAction: {fileID: 6195572393219333577, guid: 5fc9049e7b498b84993daec6a5b90351, type: 3}
-  m_CancelAction: {fileID: 4882225596598412736, guid: 5fc9049e7b498b84993daec6a5b90351, type: 3}
+  m_SubmitAction: {fileID: 0}
+  m_CancelAction: {fileID: 0}
   m_LeftClickAction: {fileID: 7579220954402694917, guid: 5fc9049e7b498b84993daec6a5b90351, type: 3}
   m_MiddleClickAction: {fileID: 0}
   m_RightClickAction: {fileID: 0}
@@ -455,7 +455,19 @@ MonoBehaviour:
     m_ActionId: 7e00649e-e4b2-47d8-b563-592cdb536e69
     m_ActionName: 'Player/SwimDown[/Keyboard/leftCtrl]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 197339498}
+        m_TargetAssemblyTypeName: PlayerInteraction, Assembly-CSharp
+        m_MethodName: OnInteract
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: b1cb7657-baa5-4b49-b8e7-d5168fde8ecf
     m_ActionName: 'Player/Interact[/Keyboard/f]'
   - m_PersistentCalls:
@@ -623,6 +635,11 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &541536731 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6605912073958583490, guid: 8c74bffd753bd614089bc00cd4fcb970, type: 3}
+  m_PrefabInstance: {fileID: 7547382858754017885}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &614068289
 GameObject:
   m_ObjectHideFlags: 0
@@ -680,7 +697,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Disturb the fish? \nPress Q to disturb / E to respect"
+  m_text: "Disturb the fish? \nPress Q to respect / E to disturb "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
   m_sharedMaterial: {fileID: 2140032, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
@@ -864,7 +881,7 @@ MonoBehaviour:
   m_text: "HOW TO PLAY\n\n\nMove with WASD, space or left ctrl.\n\nExplore the environment
     and interact with the fish. \n\nYour choices will shift the world state and change
     the pollution level.\n\nworld states:\nUtopian - Neutral - Dystopian\n\nPollution
-    level:\n1 - 2 -3"
+    level:\n0% - 50% -100%"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
   m_sharedMaterial: {fileID: 2140032, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
@@ -944,6 +961,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 655238976}
   m_CullTransparentMesh: 1
+--- !u!1 &661923450 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7741798913426766584, guid: 8c74bffd753bd614089bc00cd4fcb970, type: 3}
+  m_PrefabInstance: {fileID: 7547382858754017885}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &661923452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 661923450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79c614e1a71cd5d428788b92f4122984, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldObjectState
+  neutralObj: {fileID: 541536731}
+  utopiaObj: {fileID: 541536731}
+  distopiaObj: {fileID: 1527224273}
+  thresholdUtopia: 0.5
+  thresholdDystopia: -0.5
 --- !u!1 &737507776
 GameObject:
   m_ObjectHideFlags: 0
@@ -1562,13 +1601,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3125222d4e048b44bbd6d339a051eb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
-  instructionPanel: {fileID: 0}
-  AgreeButton: {fileID: 0}
+  instructionPanel: {fileID: 262613558}
+  AgreeButton: {fileID: 737507778}
   worldStateText: {fileID: 85011651}
   warningText: {fileID: 1659195029}
   pollutionText: {fileID: 1142230604}
-  interactionPanel: {fileID: 0}
-  questionText: {fileID: 0}
+  interactionPanel: {fileID: 1756385237}
+  questionText: {fileID: 614068291}
 --- !u!114 &1416354542
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1656,6 +1695,11 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &1527224273 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6543203241878600145, guid: 8c74bffd753bd614089bc00cd4fcb970, type: 3}
+  m_PrefabInstance: {fileID: 7547382858754017885}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1603271556
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2199,7 +2243,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1756385238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2657,7 +2701,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7741798913426766584, guid: 8c74bffd753bd614089bc00cd4fcb970, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 661923452}
   m_SourcePrefab: {fileID: 100100000, guid: 8c74bffd753bd614089bc00cd4fcb970, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

@@ -73,6 +73,36 @@ public class PlayerScript : MonoBehaviour
 
     void Update()
     {
+        // El juego no empieza hasta pulsar Agree
+        if (UIManager.Instance == null ||
+            !UIManager.Instance.GameStarted)
+        {
+            moveInput = Vector2.zero;
+            lookInput = Vector2.zero;
+            swimUp = false;
+            swimDown = false;
+
+            return;
+        }
+
+        // Bloquear movimiento durante la interacción
+        if (playerInteraction != null &&
+            playerInteraction.blockPlayerMovement)
+        {
+            moveInput = Vector2.zero;
+            swimUp = false;
+            swimDown = false;
+
+            if (anim != null)
+                anim.SetBool("IsSwimming", false);
+
+            return;
+        }
+
+        // Para que la cámara gire independientemente
+        yaw -= lookInput.x * lookSensitivity;
+        pitch += lookInput.y * lookSensitivity;
+
         // Si el juego está pausado (panel de instrucciones abierto), no hacer nada
         if (Time.timeScale == 0f) return;
 

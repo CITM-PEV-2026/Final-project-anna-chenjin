@@ -12,8 +12,6 @@ public class PlayerInteraction : MonoBehaviour
 
     private PlayerInput playerInput;
 
-    private bool pendingClose = false;
-
     void Awake()
     {
         playerInput = GetComponent<PlayerInput>();

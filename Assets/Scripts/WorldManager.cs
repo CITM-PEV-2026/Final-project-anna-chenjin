@@ -61,15 +61,8 @@ public class WorldManager : MonoBehaviour
             return;
 
         worldState = newState;
-
+        Debug.Log("World State: " + worldState);
         OnWorldStateChanged?.Invoke(worldState);
-
-        worldState = Mathf.Clamp(worldState + amount, -3f, 3f);
-
-        OnWorldStateChanged?.Invoke(worldState);
-
-        if (UIManager.Instance != null)
-            UIManager.Instance.UpdateWorldUI(worldState);
     }
 
     //Devuelve a UI el nivel de contaminación (estado del mundo) 
