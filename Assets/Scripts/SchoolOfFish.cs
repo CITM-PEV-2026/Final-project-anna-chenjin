@@ -62,12 +62,34 @@ public class SchoolOfFish : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Debug.Log("When a player enters the trigger area for a school of fish, they can interact with it.");
+
             PlayerInteraction playerInteraction = other.GetComponent<PlayerInteraction>();
-            if (playerInteraction != null && playerInteraction.currentFishGroup == null)
+
+            Debug.Log($"playerInteraction = {playerInteraction != null}");
+
+            if (playerInteraction != null)
             {
+                playerInteraction.currentFishGroup = null;
                 playerInteraction.OpenInteractionDialog(this);
             }
+
+            if (playerInteraction != null)
+            {
+                Debug.Log($"currentFishGroup = {playerInteraction.currentFishGroup}");
+                Debug.Log($"blockPlayerMovement = {playerInteraction.blockPlayerMovement}");
+            }
+
+            if (playerInteraction != null && playerInteraction.currentFishGroup == null)
+            {
+                Debug.Log("Calling OpenInteractionDialog...");
+                playerInteraction.OpenInteractionDialog(this);
+            }
+            else
+            {
+                Debug.Log("OpenInteractionDialog was NOT called.");
+            }
         }
+
     }
 
     private void OnTriggerExit(Collider other)
@@ -82,6 +104,7 @@ public class SchoolOfFish : MonoBehaviour
             }
         }
     }
+
 
     // Si decide molestar, los peces se separan
     public void DisturbFish()

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEngine.Rendering.DebugUI;
 
 public class PlayerInteraction : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class PlayerInteraction : MonoBehaviour
     public bool blockPlayerMovement = false;
 
     private PlayerInput _playerInput;
+
+    private bool pendingClose = false;
 
     void Awake()
     {
@@ -22,12 +25,12 @@ public class PlayerInteraction : MonoBehaviour
         if (!ctx.performed) return;
         if (currentFishGroup == null) return;
 
-        // Modificar worldstate
         WorldManager.Instance.ModifyWorldState(0.5f);
-
         currentFishGroup.DisturbFish();
-        CloseInteractionDialog();
+
+        pendingClose = true;
     }
+
 
     // E como No, worldState -=0.5
     public void OnSelectNo(InputAction.CallbackContext ctx)
@@ -35,31 +38,39 @@ public class PlayerInteraction : MonoBehaviour
         if (!ctx.performed) return;
         if (currentFishGroup == null) return;
 
-        // Modificar worldstate
         WorldManager.Instance.ModifyWorldState(-0.5f);
-
         currentFishGroup.RespectFish();
-        CloseInteractionDialog();
+
+        pendingClose = true;
+    }
+
+    private void Update()
+    {
+        if (pendingClose)
+        {
+            pendingClose = false;
+            CloseInteractionDialog();
+        }
     }
 
     // Abrir la ventana UI
     public void OpenInteractionDialog(SchoolOfFish fishGroup)
     {
+        Debug.Log("OpenInteractionDialog called");
+
         currentFishGroup = fishGroup;
         blockPlayerMovement = true;
         // Cambiar al UI, solo permite Q/E
         _playerInput.SwitchCurrentActionMap("UI");
-
         // Oculta el texto de aviso superior al abrir el panel central
         UIManager.Instance.ClearWarning();
         // Llamar al UIManager
         UIManager.Instance.ShowFishQuestionPanel(true);
-
         // Mostrar Cursor
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
-
     }
+
 
     // Cuando el jugador acaba de decidir puede seguir moviendo
     public void CloseInteractionDialog()
@@ -75,15 +86,34 @@ public class PlayerInteraction : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
+    public void ForceClearInteraction()
+    {
+        currentFishGroup = null;
+        blockPlayerMovement = false;
+
+        if (_playerInput != null)
+        {
+            _playerInput.SwitchCurrentActionMap("Player");
+        }
+
+        if (UIManager.Instance != null)
+        {
+            UIManager.Instance.ShowFishQuestionPanel(false);
+        }
+
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
+    }
 
     // Si el jugador se va de la zona interacion deja de poder interactuar con los peces
     public void CancelInteraction()
     {
-        if (blockPlayerMovement)
+        if (currentFishGroup != null)
         {
             CloseInteractionDialog();
         }
     }
+
 
     // Llamar cuando el jugador se acerca a los peces (antes de tocarlos)
     public void OnFishApproached()
