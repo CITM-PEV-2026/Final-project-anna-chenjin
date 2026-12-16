@@ -9,7 +9,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5865755990861263877}
-  - component: {fileID: 5802679876037325603}
   m_Layer: 0
   m_Name: Octopus
   m_TagString: Untagged
@@ -34,20 +33,6 @@ Transform:
   - {fileID: 1511950190778737112}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5802679876037325603
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3095243225585933154}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ae91f29713d61004c8b88125358d074e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OctopusState
-  OctopusNormal: {fileID: 129104785224311188}
-  OctopusBad: {fileID: 1247568760044841875}
 --- !u!1001 &3637646278661895720
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -121,11 +106,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: -5645937942226959685, guid: c8742b0bc8641b74abc4191ebc88e74a, type: 3}
---- !u!1 &1247568760044841875 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: -6689036041284674117, guid: c8742b0bc8641b74abc4191ebc88e74a, type: 3}
-  m_PrefabInstance: {fileID: 3637646278661895720}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1511950190778737112 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2774220344278030320, guid: c8742b0bc8641b74abc4191ebc88e74a, type: 3}
@@ -188,11 +168,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: -5645937942226959685, guid: 373a40e7b2b22c445907a0815554f1a7, type: 3}
---- !u!1 &129104785224311188 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8128668236925612103, guid: 373a40e7b2b22c445907a0815554f1a7, type: 3}
-  m_PrefabInstance: {fileID: 8143766721772818899}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &755667445261990173 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8897093224900880590, guid: 373a40e7b2b22c445907a0815554f1a7, type: 3}

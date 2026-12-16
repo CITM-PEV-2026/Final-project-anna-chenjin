@@ -24,14 +24,13 @@ public class BuildingLightState : MonoBehaviour
 
     private void Start()
     {
-        // 优先使用手动指定的材质
         if (lightMaterial != null)
         {
             runtimeMaterial = lightMaterial;
         }
         else if (lightRenderer != null)
         {
-            // 实例化材质，避免修改项目里的原始材质
+            // Cambiar material
             runtimeMaterial = lightRenderer.material;
         }
 
@@ -41,7 +40,7 @@ public class BuildingLightState : MonoBehaviour
             return;
         }
 
-        UpdateLightVisual(WorldManager.Instance.worldState);
+        UpdateLightVisual(WorldManager.Instance.WorldState);
         WorldManager.Instance.OnWorldStateChanged += UpdateLightVisual;
     }
 
@@ -76,19 +75,17 @@ public class BuildingLightState : MonoBehaviour
             targetStrength = neutralStrength;
         }
 
-        // URP 中通常使用 _EmissionColor
         if (runtimeMaterial.HasProperty("_EmissionColor"))
         {
             runtimeMaterial.SetColor("_EmissionColor", targetColor);
         }
 
-        // 旧版/其他 Shader 可能使用 _Emission
         if (runtimeMaterial.HasProperty("_Emission"))
         {
             runtimeMaterial.SetColor("_Emission", targetColor);
         }
 
-        // 控制发光强度
+        // Controlar intensidad
         if (runtimeMaterial.HasProperty("_EmissionStrength"))
         {
             runtimeMaterial.SetFloat("_EmissionStrength", targetStrength);

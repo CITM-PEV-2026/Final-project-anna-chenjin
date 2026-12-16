@@ -1,136 +1,155 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using static UnityEngine.Rendering.DebugUI;
 
 public class PlayerInteraction : MonoBehaviour
 {
     // Importar script school fish
+    private SchoolOfFish nearbyFish;
     public SchoolOfFish currentFishGroup;
 
     // Bloquear el movimiento del jugador
-    public bool blockPlayerMovement = false;
+    public bool blockPlayerMovement { get; private set; }
 
-    private PlayerInput _playerInput;
+    private PlayerInput playerInput;
 
     private bool pendingClose = false;
 
     void Awake()
     {
-        _playerInput = GetComponent<PlayerInput>();
+        playerInput = GetComponent<PlayerInput>();
+
+        if (playerInput == null)
+            Debug.LogError("PlayerInput component is missing!");
     }
 
-    // Q como Yes, worldState +=0.5
+    // F para iniciar interaccion con el banco de pez
+    public void OnInteract(InputAction.CallbackContext ctx)
+    {
+        if (!ctx.performed) return;
+        if (blockPlayerMovement) return;
+        if (nearbyFish == null) return;
+
+        OpenInteractionDialog(nearbyFish);
+    }
+
+    // El jugador entra en el rango de los peces
+    public void OnFishEntered(SchoolOfFish fish)
+    {
+        nearbyFish = fish;
+
+        if (!blockPlayerMovement && UIManager.Instance != null)
+        {
+            UIManager.Instance.ShowWarning("[F] Interact");
+        }
+    }
+
+    // El jugador sale del rango
+    public void OnFishExited(SchoolOfFish fish)
+    {
+        if (nearbyFish == fish)
+            nearbyFish = null;
+
+        if (currentFishGroup == fish)
+            CloseInteractionDialog();
+
+        if (nearbyFish == null && UIManager.Instance != null)
+        {
+            UIManager.Instance.ClearWarning();
+        }
+    }
+
+    // Abrir el panel de decisión
+    private void OpenInteractionDialog(SchoolOfFish fishGroup)
+    {
+        if (fishGroup == null || playerInput == null)
+            return;
+
+        currentFishGroup = fishGroup;
+        blockPlayerMovement = true;
+
+        // Ocultar el aviso de proximidad
+        UIManager.Instance.ClearWarning();
+
+        // Cambiar el Action Map
+        playerInput.SwitchCurrentActionMap("UI");
+
+        // Mostrar panel
+        UIManager.Instance.ShowInteractionPanel(true);
+
+        // Mostrar cursor
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    // Cerrar InteractionPanel cuando el jugador acabe de decidir
+    private void MakeDecision(float amount, bool disturb)
+    {
+        if (currentFishGroup == null)
+            return;
+
+        WorldManager.Instance.ModifyWorldState(amount);
+
+        if (disturb)
+            currentFishGroup.DisturbFish();
+        else
+            currentFishGroup.RespectFish();
+
+        CloseInteractionDialog();
+    }
+
+    // Q: SÍ, perturbar
     public void OnSelectYes(InputAction.CallbackContext ctx)
     {
         if (!ctx.performed) return;
         if (currentFishGroup == null) return;
 
         WorldManager.Instance.ModifyWorldState(0.5f);
+
         currentFishGroup.DisturbFish();
 
-        pendingClose = true;
+        CloseInteractionDialog();
     }
 
-
-    // E como No, worldState -=0.5
+    // E: NO, respetar
     public void OnSelectNo(InputAction.CallbackContext ctx)
     {
         if (!ctx.performed) return;
         if (currentFishGroup == null) return;
 
         WorldManager.Instance.ModifyWorldState(-0.5f);
+
         currentFishGroup.RespectFish();
 
-        pendingClose = true;
+        CloseInteractionDialog();
     }
 
-    private void Update()
-    {
-        if (pendingClose)
-        {
-            pendingClose = false;
-            CloseInteractionDialog();
-        }
-    }
-
-    // Abrir la ventana UI
-    public void OpenInteractionDialog(SchoolOfFish fishGroup)
-    {
-        Debug.Log("OpenInteractionDialog called");
-
-        currentFishGroup = fishGroup;
-        blockPlayerMovement = true;
-        // Cambiar al UI, solo permite Q/E
-        _playerInput.SwitchCurrentActionMap("UI");
-        // Oculta el texto de aviso superior al abrir el panel central
-        UIManager.Instance.ClearWarning();
-        // Llamar al UIManager
-        UIManager.Instance.ShowFishQuestionPanel(true);
-        // Mostrar Cursor
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-    }
-
-
-    // Cuando el jugador acaba de decidir puede seguir moviendo
-    public void CloseInteractionDialog()
-    {
-        currentFishGroup = null;
-        blockPlayerMovement = false;
-        // Volver al Player Map para poder seguir nadando
-        _playerInput.SwitchCurrentActionMap("Player");
-
-        UIManager.Instance.ShowFishQuestionPanel(false);
-
-        // Esconder Cursor
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
-    public void ForceClearInteraction()
+    // Cerrar panel y volver a explorar
+    private void CloseInteractionDialog()
     {
         currentFishGroup = null;
         blockPlayerMovement = false;
 
-        if (_playerInput != null)
-        {
-            _playerInput.SwitchCurrentActionMap("Player");
-        }
+        if (playerInput != null)
+            playerInput.SwitchCurrentActionMap("Player");
 
         if (UIManager.Instance != null)
         {
-            UIManager.Instance.ShowFishQuestionPanel(false);
+            UIManager.Instance.ShowInteractionPanel(false);
+
+            if (nearbyFish != null)
+                UIManager.Instance.ShowWarning("[F] Interact");
+            else
+                UIManager.Instance.ClearWarning();
         }
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
 
-    // Si el jugador se va de la zona interacion deja de poder interactuar con los peces
+    // Cancelación por si el jugador abandona el rango
     public void CancelInteraction()
     {
         if (currentFishGroup != null)
-        {
             CloseInteractionDialog();
-        }
-    }
-
-
-    // Llamar cuando el jugador se acerca a los peces (antes de tocarlos)
-    public void OnFishApproached()
-    {
-        if (UIManager.Instance != null)
-        {
-            UIManager.Instance.ShowWarning("Look! There are some fish, let's go play with them!");
-        }
-    }
-
-    // Llamar cuando el jugador se aleja de los peces
-    public void OnFishLeft()
-    {
-        CancelInteraction();
-        if (UIManager.Instance != null)
-        {
-            UIManager.Instance.ClearWarning();
-        }
     }
 }

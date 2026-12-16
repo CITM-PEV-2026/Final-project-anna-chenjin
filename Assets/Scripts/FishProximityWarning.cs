@@ -2,27 +2,32 @@ using UnityEngine;
 
 public class FishProximityWarning : MonoBehaviour
 {
+    private PlayerInteraction playerInteraction;
+
+    private void Start()
+    {
+        playerInteraction = FindFirstObjectByType<PlayerInteraction>();
+    }
+
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            PlayerInteraction playerInteraction = other.GetComponent<PlayerInteraction>();
-            if (playerInteraction != null)
-            {
-                playerInteraction.OnFishApproached();
-            }
-        }
+        if (!other.CompareTag("Player")) return;
+        if (playerInteraction == null) return;
+
+        SchoolOfFish fish = GetComponent<SchoolOfFish>();
+
+        if (fish != null)
+            playerInteraction.OnFishEntered(fish);
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player"))
-        {
-            PlayerInteraction playerInteraction = other.GetComponent<PlayerInteraction>();
-            if (playerInteraction != null)
-            {
-                playerInteraction.OnFishLeft();
-            }
-        }
+        if (!other.CompareTag("Player")) return;
+        if (playerInteraction == null) return;
+
+        SchoolOfFish fish = GetComponent<SchoolOfFish>();
+
+        if (fish != null)
+            playerInteraction.OnFishExited(fish);
     }
 }

@@ -59,49 +59,29 @@ public class SchoolOfFish : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (!other.CompareTag("Player"))
+            return;
+
+        PlayerInteraction interaction =
+            other.GetComponent<PlayerInteraction>();
+
+        if (interaction != null)
         {
-            Debug.Log("When a player enters the trigger area for a school of fish, they can interact with it.");
-
-            PlayerInteraction playerInteraction = other.GetComponent<PlayerInteraction>();
-
-            Debug.Log($"playerInteraction = {playerInteraction != null}");
-
-            if (playerInteraction != null)
-            {
-                playerInteraction.currentFishGroup = null;
-                playerInteraction.OpenInteractionDialog(this);
-            }
-
-            if (playerInteraction != null)
-            {
-                Debug.Log($"currentFishGroup = {playerInteraction.currentFishGroup}");
-                Debug.Log($"blockPlayerMovement = {playerInteraction.blockPlayerMovement}");
-            }
-
-            if (playerInteraction != null && playerInteraction.currentFishGroup == null)
-            {
-                Debug.Log("Calling OpenInteractionDialog...");
-                playerInteraction.OpenInteractionDialog(this);
-            }
-            else
-            {
-                Debug.Log("OpenInteractionDialog was NOT called.");
-            }
+            interaction.OnFishEntered(this);
         }
-
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (!other.CompareTag("Player"))
+            return;
+
+        PlayerInteraction interaction =
+            other.GetComponent<PlayerInteraction>();
+
+        if (interaction != null)
         {
-            Debug.Log("The player leaves the school of fish.");
-            PlayerInteraction playerInteraction = other.GetComponent<PlayerInteraction>();
-            if (playerInteraction != null)
-            {
-                playerInteraction.CancelInteraction();
-            }
+            interaction.OnFishExited(this);
         }
     }
 

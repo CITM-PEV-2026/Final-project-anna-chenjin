@@ -1,121 +1,99 @@
 using UnityEngine;
-using TMPro; // Necesario para TextMeshPro
+using TMPro;
+using UnityEngine.UI;
 
 public class UIManager : MonoBehaviour
 {
     public static UIManager Instance;
 
-    [Header("Panel de Instrucciones")]
-    public GameObject instructionsPanel;
+    // InstructionPanel
+    [SerializeField] private GameObject instructionPanel;
+    [SerializeField] private Button AgreeButton;
 
-    [Header("Panel pregunta peces")]
-    public GameObject FishQuestionPanel;
+    // World UI:
+    [SerializeField] private TMP_Text worldStateText;
+    [SerializeField] private TMP_Text warningText;
+    [SerializeField] private TMP_Text pollutionText;
 
-    [Header("Textos del HUD (en inglés)")]
-    public TextMeshProUGUI worldStateText;   // Izquierda: Utopian, Neutral, Dystopian
-    public TextMeshProUGUI warningText;      // Centro: Avisos al jugador
-    public TextMeshProUGUI pollutionText;    // Derecha: Nivel 1 a 3
+    // InteractionPanel
+    [SerializeField] private GameObject interactionPanel;
+    [SerializeField] private TMP_Text questionText;
 
     private void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
     }
 
     private void Start()
     {
-        // Liberamos y mostramos el ratón para poder clicar el botón
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
-
-        // Al empezar, mostramos las instrucciones y pausamos el juego
-        instructionsPanel.SetActive(true);
-        Time.timeScale = 0f;
-
-        // Al inicial la ventana de interacion esta ocultada
-        if (FishQuestionPanel != null)
-            FishQuestionPanel.SetActive(false);
-
-        // Inicial HUD
-        RefreshAllWorldUI();
+        // Initial UI configuration
+        ShowInteractionPanel(false);
         ClearWarning();
-    }
 
-    private void OnEnable()
-    {
+        if (instructionPanel != null)
+            instructionPanel.SetActive(true);
+
+        if (AgreeButton != null)
+            AgreeButton.onClick.AddListener(AcceptInstructions);
+
         if (WorldManager.Instance != null)
-        {
-            WorldManager.Instance.OnWorldStateChanged += HandleWorldStateChanged;
-        }
+            UpdateWorldUI(WorldManager.Instance.WorldState);
     }
 
-    private void OnDisable()
+    // Instructions
+    public void AcceptInstructions()
     {
-        if (WorldManager.Instance != null)
-        {
-            WorldManager.Instance.OnWorldStateChanged -= HandleWorldStateChanged;
-        }
+        if (instructionPanel != null)
+            instructionPanel.SetActive(false);
     }
 
-    private void HandleWorldStateChanged(float newWorldState)
-    {
-        RefreshAllWorldUI();
-    }
-
-    private void RefreshAllWorldUI()
-    {
-        if (WorldManager.Instance == null) return;
-
-        string label = WorldManager.Instance.GetCurrentWorldLabel();
-        int pollutionLvl = WorldManager.Instance.GetPollutionLevel();
-
-        UpdateWorldStateUI(label);
-        UpdatePollutionLevel(pollutionLvl);
-    }
-
-    // Esta función se asignará al botón "I Agree"
-    public void OnAgreeButtonClicked()
-    {
-        instructionsPanel.SetActive(false);
-        Time.timeScale = 1f;
-
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
-
-    public void UpdateWorldStateUI(string stateName)
-    {
-        worldStateText.text = $"World State: {stateName}";
-    }
-
-    public void UpdatePollutionLevel(int level)
-    {
-        level = Mathf.Clamp(level, 1, 3);
-        pollutionText.text = $"Pollution Level: {level} / 3";
-    }
-
+    // Warning
     public void ShowWarning(string message)
     {
+        if (warningText == null) return;
+
         warningText.text = message;
+        warningText.gameObject.SetActive(true);
     }
 
     public void ClearWarning()
     {
-        warningText.text = "";
+        if (warningText != null)
+            warningText.gameObject.SetActive(false);
     }
 
-    public void ShowFishQuestionPanel(bool visible)
+    // Interaction
+    public void ShowInteractionPanel(bool show)
     {
-        if (FishQuestionPanel != null)
-        {
-            FishQuestionPanel.SetActive(visible);
-        }
+        if (interactionPanel != null)
+            interactionPanel.SetActive(show);
     }
 
-    private void OnDestroy()
+    public void SetQuestion(string question)
     {
-        if (WorldManager.Instance != null)
-        {
-            WorldManager.Instance.OnWorldStateChanged -= HandleWorldStateChanged;
-        }
+        if (questionText != null)
+            questionText.text = question;
+    }
+
+    // World information
+    public void UpdateWorldUI(float state)
+    {
+        if (worldStateText != null)
+            worldStateText.text = "World State: " + state.ToString("F1");
+
+        if (pollutionText != null)
+            pollutionText.text = "Pollution: " + CalculatePollution(state).ToString("F0") + "%";
+    }
+
+    private float CalculatePollution(float state)
+    {
+        // Maps worldState [-3, 3] to pollution [100, 0].
+        return Mathf.InverseLerp(3f, -3f, state) * 100f;
     }
 }

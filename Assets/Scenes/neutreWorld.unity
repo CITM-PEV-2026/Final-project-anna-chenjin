@@ -546,7 +546,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteraction
   currentFishGroup: {fileID: 7159087104328894090, guid: 9cd08be742cc42b43ae88aad97c5a9c9, type: 3}
-  blockPlayerMovement: 0
 --- !u!1 &262613558
 GameObject:
   m_ObjectHideFlags: 0
@@ -790,7 +789,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dfadb3749571d5e4da5b1adeb5e28bff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldManager
-  worldState: 0
 --- !u!4 &614969302
 Transform:
   m_ObjectHideFlags: 0
@@ -1433,7 +1431,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Pollution Level: 0/3'
+  m_text: 'Pollution: 50% '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
   m_sharedMaterial: {fileID: 2140032, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
@@ -1564,11 +1562,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3125222d4e048b44bbd6d339a051eb9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UIManager
-  instructionsPanel: {fileID: 262613558}
-  FishQuestionPanel: {fileID: 1756385237}
+  instructionPanel: {fileID: 0}
+  AgreeButton: {fileID: 0}
   worldStateText: {fileID: 85011651}
   warningText: {fileID: 1659195029}
   pollutionText: {fileID: 1142230604}
+  interactionPanel: {fileID: 0}
+  questionText: {fileID: 0}
 --- !u!114 &1416354542
 MonoBehaviour:
   m_ObjectHideFlags: 0

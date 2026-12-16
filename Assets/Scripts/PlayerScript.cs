@@ -76,10 +76,20 @@ public class PlayerScript : MonoBehaviour
         // Si el juego está pausado (panel de instrucciones abierto), no hacer nada
         if (Time.timeScale == 0f) return;
 
+        // Bloquear move Player:
+        if (playerInteraction != null && playerInteraction.blockPlayerMovement)
+        {
+            moveInput = Vector2.zero;
+            swimUp = false;
+            swimDown = false;
+
+            anim.SetBool("IsSwimming", false);
+            return;
+        }
+
         // Para que la camara gire independientemente
         yaw -= lookInput.x * lookSensitivity;
         pitch += lookInput.y * lookSensitivity;
-
 
         // Limitar los angulos hor y ver
         yaw = Mathf.Clamp(yaw, yawClamMin, yawClamMax);
