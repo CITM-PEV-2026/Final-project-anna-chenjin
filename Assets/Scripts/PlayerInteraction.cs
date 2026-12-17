@@ -101,7 +101,7 @@ public class PlayerInteraction : MonoBehaviour
         if (!ctx.performed) return;
         if (currentFishGroup == null) return;
 
-        WorldManager.Instance.ModifyWorldState(0.5f);
+        WorldManager.Instance.ModifyWorldState(-0.5f);
 
         currentFishGroup.DisturbFish();
 
@@ -114,7 +114,7 @@ public class PlayerInteraction : MonoBehaviour
         if (!ctx.performed) return;
         if (currentFishGroup == null) return;
 
-        WorldManager.Instance.ModifyWorldState(-0.5f);
+        WorldManager.Instance.ModifyWorldState(0.5f);
 
         currentFishGroup.RespectFish();
 

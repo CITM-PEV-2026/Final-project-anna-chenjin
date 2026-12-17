@@ -37,7 +37,7 @@ public class WorldManager : MonoBehaviour
         }
     }
 
-    //Asegurar que en toda la escena solo hay un WorldManager
+    // Asegurar que en toda la escena solo hay un WorldManager
     private void Awake()
     {
         if (Instance != null && Instance != this)

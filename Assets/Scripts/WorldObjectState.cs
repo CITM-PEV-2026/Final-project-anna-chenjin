@@ -10,7 +10,7 @@ public class WorldObjectState : MonoBehaviour
     public float thresholdDystopia = -1f; // Cambiar state distopia
 
     // Transition:
-    //private float transitionDuration = 2f;
+    // private float transitionDuration = 2f;
 
     private WorldManager worldManager;
 
@@ -73,22 +73,22 @@ public class WorldObjectState : MonoBehaviour
 
     private void ApplyPositiveState()
     {
-        neutralObj.SetActive(false);
-        utopiaObj.SetActive(true);
-        distopiaObj.SetActive(false);
+        if (neutralObj != null) neutralObj.SetActive(false); // neutralObj.SetActive(false);
+        if (utopiaObj != null) utopiaObj.SetActive(true); // utopiaObj.SetActive(true);
+        if (distopiaObj != null) distopiaObj.SetActive(false); // distopiaObj.SetActive(false);
     }
 
     private void ApplyNegativeState()
     {
-        neutralObj.SetActive(false);
-        utopiaObj.SetActive(false);
-        distopiaObj.SetActive(true);
+        if (neutralObj != null) neutralObj.SetActive(false); // neutralObj.SetActive(false);
+        if (utopiaObj != null) utopiaObj.SetActive(false); // utopiaObj.SetActive(false);
+        if (distopiaObj != null) distopiaObj.SetActive(true); // distopiaObj.SetActive(true);
     }
 
     private void ApplyNeutralState()
     {
-        neutralObj.SetActive(true);
-        utopiaObj.SetActive(false);
-        distopiaObj.SetActive(false);
+        if (neutralObj != null) neutralObj.SetActive(true); // neutralObj.SetActive(true);
+        if (utopiaObj != null) utopiaObj.SetActive(false); // utopiaObj.SetActive(false);
+        if (distopiaObj != null) distopiaObj.SetActive(false); // distopiaObj.SetActive(false);
     }
 }
