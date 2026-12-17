@@ -87,10 +87,7 @@ public class PlayerInteraction : MonoBehaviour
 
         WorldManager.Instance.ModifyWorldState(amount);
 
-        if (disturb)
-            currentFishGroup.DisturbFish();
-        else
-            currentFishGroup.RespectFish();
+        currentFishGroup.FinishFishInteraction();
 
         CloseInteractionDialog();
     }
@@ -103,7 +100,8 @@ public class PlayerInteraction : MonoBehaviour
 
         WorldManager.Instance.ModifyWorldState(-0.5f);
 
-        currentFishGroup.DisturbFish();
+        // Desaparecer peces y mostrar burbujas
+        currentFishGroup.FinishFishInteraction();
 
         CloseInteractionDialog();
     }
@@ -116,7 +114,8 @@ public class PlayerInteraction : MonoBehaviour
 
         WorldManager.Instance.ModifyWorldState(0.5f);
 
-        currentFishGroup.RespectFish();
+        // Desaparecer peces y mostrar burbujas
+        currentFishGroup.FinishFishInteraction();
 
         CloseInteractionDialog();
     }

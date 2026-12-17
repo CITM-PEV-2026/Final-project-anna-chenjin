@@ -41,7 +41,8 @@ public class PlayerScript : MonoBehaviour
         // Dejamos el ratón libre al empezar para poder pulsar I Agree
         Cursor.lockState = CursorLockMode.None;
         yaw = 0f; // Configurar que al inicial la camara se situa detras del Player
-        pitch = followCam.localEulerAngles.x;
+        //pitch = followCam.localEulerAngles.x;
+        pitch = 0f;
     }
 
     public void OnMove(InputAction.CallbackContext ctx)
@@ -99,10 +100,6 @@ public class PlayerScript : MonoBehaviour
             return;
         }
 
-        // Para que la cámara gire independientemente
-        yaw -= lookInput.x * lookSensitivity;
-        pitch += lookInput.y * lookSensitivity;
-
         // Si el juego está pausado (panel de instrucciones abierto), no hacer nada
         if (Time.timeScale == 0f) return;
 
@@ -133,8 +130,6 @@ public class PlayerScript : MonoBehaviour
         if (swimUp) moveDir.y += upDownSpeed;
         if (swimDown) moveDir.y -= upDownSpeed;
 
-        moveDir.y += gravity * Time.deltaTime;
-
         // Funcion para evitar recorte de jugador co el suelo
         if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, minDistanceToGround))
         {
@@ -148,9 +143,9 @@ public class PlayerScript : MonoBehaviour
             }
         }
         Debug.DrawRay(transform.position, Vector3.down * minDistanceToGround, Color.red);
-
+        //Aplicar movimiento al Player:
         controller.Move(moveDir * Time.deltaTime);
-
+        //Animacion:
         anim.SetBool("IsSwimming", moveInput.magnitude > 0.1f);
     }
 }

@@ -2,15 +2,10 @@ using UnityEngine;
 
 public class WorldObjectState : MonoBehaviour
 {
-    public GameObject neutralObj;
-    public GameObject utopiaObj;
-    public GameObject distopiaObj;
+    public GameObject Good;
+    public GameObject Bad;
 
-    public float thresholdUtopia = 1f;    // Cambiar state utopia
-    public float thresholdDystopia = -1f; // Cambiar state distopia
-
-    // Transition:
-    // private float transitionDuration = 2f;
+    public float thresholdDystopia = -0.5f;
 
     private WorldManager worldManager;
 
@@ -24,6 +19,7 @@ public class WorldObjectState : MonoBehaviour
             return;
         }
 
+        // Escuchar los cambios del mundo
         worldManager.OnWorldStateChanged += UpdateObjectState;
 
         // Aplicar el estado inicial
@@ -37,58 +33,22 @@ public class WorldObjectState : MonoBehaviour
             worldManager.OnWorldStateChanged -= UpdateObjectState;
         }
     }
-    //private void OnEnable()
-    //{
-    //    if (WorldManager.Instance != null)
-    //    {
-    //        WorldManager.Instance.OnWorldStateChanged += UpdateObjectState;
-    //        UpdateObjectState(WorldManager.Instance.WorldState);
-    //    }
-    //}
-
-    //private void OnDisable()
-    //{
-    //    if (WorldManager.Instance != null)
-    //    {
-    //        WorldManager.Instance.OnWorldStateChanged -= UpdateObjectState;
-    //    }
-    //}
 
     private void UpdateObjectState(float worldState)
     {
         Debug.Log(gameObject.name + " recibe WorldState: " + worldState);
-        if (worldState >= thresholdUtopia)
+
+        if (worldState <= thresholdDystopia)
         {
-            ApplyPositiveState();
-        }
-        else if (worldState <= thresholdDystopia)
-        {
-            ApplyNegativeState();
+            // Mundo distopico: mostrar octopus malo
+            Good.SetActive(false);
+            Bad.SetActive(true);
         }
         else
         {
-            ApplyNeutralState();
+            // Mundo neutral o utopico: mostrar octopus bueno
+            Good.SetActive(true);
+            Bad.SetActive(false);
         }
-    }
-
-    private void ApplyPositiveState()
-    {
-        if (neutralObj != null) neutralObj.SetActive(false); // neutralObj.SetActive(false);
-        if (utopiaObj != null) utopiaObj.SetActive(true); // utopiaObj.SetActive(true);
-        if (distopiaObj != null) distopiaObj.SetActive(false); // distopiaObj.SetActive(false);
-    }
-
-    private void ApplyNegativeState()
-    {
-        if (neutralObj != null) neutralObj.SetActive(false); // neutralObj.SetActive(false);
-        if (utopiaObj != null) utopiaObj.SetActive(false); // utopiaObj.SetActive(false);
-        if (distopiaObj != null) distopiaObj.SetActive(true); // distopiaObj.SetActive(true);
-    }
-
-    private void ApplyNeutralState()
-    {
-        if (neutralObj != null) neutralObj.SetActive(true); // neutralObj.SetActive(true);
-        if (utopiaObj != null) utopiaObj.SetActive(false); // utopiaObj.SetActive(false);
-        if (distopiaObj != null) distopiaObj.SetActive(false); // distopiaObj.SetActive(false);
     }
 }
