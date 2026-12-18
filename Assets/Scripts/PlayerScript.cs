@@ -10,7 +10,7 @@ public class PlayerScript : MonoBehaviour
     public float lookSensitivity = 0.08f;
     public float gravity = -0.5f;
     public float minDistanceToGround = 0.6f; // Distancia minima para no atrevesar el suelo
-    public float rotationSpeed = 720f;
+
     // Referencia PlayerActionmap:
     public PlayerInteraction playerInteraction;
 
@@ -70,7 +70,6 @@ public class PlayerScript : MonoBehaviour
     public void OnSwimDown(InputAction.CallbackContext ctx)
     {
         swimDown = ctx.performed;
-        Debug.Log("down "+ swimDown);
     }
 
     void Update()
@@ -124,47 +123,42 @@ public class PlayerScript : MonoBehaviour
         pitch = Mathf.Clamp(pitch, pitchClamMin, pitchClampMax);
 
         followCam.localRotation = Quaternion.Euler(pitch, yaw, 0);
+        Vector3 moveDir = transform.right * moveInput.x + transform.forward * moveInput.y;
+        moveDir *= swimSpeed;
 
-        if (moveInput != Vector2.zero)
+        if (swimUp) moveDir.y += upDownSpeed;
+        if (swimDown) moveDir.y -= upDownSpeed;
+
+        moveDir.y += gravity * Time.deltaTime;
+
+        // Funcion para evitar recorte de jugador con el suelo
+        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, minDistanceToGround))
         {
-
-
-
-
-            Vector3 movementDirection = new Vector3(moveInput.x, 0f, moveInput.y);
-            movementDirection = Quaternion.AngleAxis(followCam.rotation.eulerAngles.y, Vector3.up) * movementDirection;
-            movementDirection.Normalize();
-
-
-
-            //Vector3 moveDir = transform.right * moveInput.x + transform.forward * moveInput.y;
-
-            movementDirection *= swimSpeed;
-
-            if (swimUp) movementDirection.y += upDownSpeed;
-            if (swimDown) movementDirection.y -= upDownSpeed;
-
-            Debug.Log("movement y "+ movementDirection.y+", updown "+ upDownSpeed);
-            
-
-            // Funcion para evitar recorte de jugador con el suelo
-            if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, minDistanceToGround))
+            if (hit.collider.CompareTag("Ground"))
             {
-                if (hit.collider.CompareTag("Ground"))
+                // Si toca el suelo deja de bajar
+                if (moveDir.y < 0)
                 {
-                    // Si toca el suelo deja de bajar
-                    if (movementDirection.y < 0)
-                    {
-                        movementDirection.y = 0;
-                    }
+                    moveDir.y = 0;
                 }
             }
-            Debug.DrawRay(transform.position, Vector3.down * minDistanceToGround, Color.red);
-            //Aplicar movimiento al Player:
-            controller.Move(movementDirection * Time.deltaTime);
-            //Animacion:
-            anim.SetBool("IsSwimming", moveInput.magnitude > 0.1f);
         }
 
+        Debug.DrawRay(transform.position, Vector3.down * minDistanceToGround, Color.red);
+        //Aplicar movimiento al Player:
+        controller.Move(moveDir * Time.deltaTime);
+        //Animacion:
+        anim.SetBool("IsSwimming", moveInput.magnitude > 0.1f);
+
+        if (moveDir != Vector3.zero)
+        {
+            controller.Move(moveDir * Time.deltaTime);
+            
+            if (anim != null)
+            {
+                bool isMoving = moveInput.magnitude > 0.1f || swimUp || swimDown;
+                anim.SetBool("IsSwimming", isMoving);
+            }
+        }
     }
 }
