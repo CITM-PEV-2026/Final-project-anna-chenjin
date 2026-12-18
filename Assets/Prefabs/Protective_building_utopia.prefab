@@ -107,23 +107,23 @@ PrefabInstance:
     - target: {fileID: -707554234862952741, guid: 9db52d0e566814945bb83e0b24200d6f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 70fd51b9819b2f54f85321e95a3a1c02, type: 2}
+      objectReference: {fileID: 2100000, guid: 20a51e41dab686e4eb83835bfcd9c1f8, type: 2}
     - target: {fileID: 201002691979554276, guid: 9db52d0e566814945bb83e0b24200d6f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: bec0ec21b1da02141a2abf9b903df45e, type: 2}
+      objectReference: {fileID: 2100000, guid: 7877ad54e5337d5459d27c122fd8d3ba, type: 2}
     - target: {fileID: 919132149155446097, guid: 9db52d0e566814945bb83e0b24200d6f, type: 3}
       propertyPath: m_Name
-      value: Edificio
+      value: Protective_building_utopia
       objectReference: {fileID: 0}
     - target: {fileID: 1080817274568746187, guid: 9db52d0e566814945bb83e0b24200d6f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: bec0ec21b1da02141a2abf9b903df45e, type: 2}
+      objectReference: {fileID: 2100000, guid: 7877ad54e5337d5459d27c122fd8d3ba, type: 2}
     - target: {fileID: 1217516034733025875, guid: 9db52d0e566814945bb83e0b24200d6f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: bec0ec21b1da02141a2abf9b903df45e, type: 2}
+      objectReference: {fileID: 2100000, guid: 7877ad54e5337d5459d27c122fd8d3ba, type: 2}
     - target: {fileID: 1318793741026832757, guid: 9db52d0e566814945bb83e0b24200d6f, type: 3}
       propertyPath: m_LocalScale.y
       value: 0.35447365
@@ -147,11 +147,11 @@ PrefabInstance:
     - target: {fileID: 2467930918756271522, guid: 9db52d0e566814945bb83e0b24200d6f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: bec0ec21b1da02141a2abf9b903df45e, type: 2}
+      objectReference: {fileID: 2100000, guid: 7877ad54e5337d5459d27c122fd8d3ba, type: 2}
     - target: {fileID: 2642740797574601754, guid: 9db52d0e566814945bb83e0b24200d6f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: efdc65f2815c13340a3ab466e4310094, type: 2}
+      objectReference: {fileID: 2100000, guid: ef797fe7318ca4d4fa37a898be5b7c6f, type: 2}
     - target: {fileID: 4225560989829740848, guid: 9db52d0e566814945bb83e0b24200d6f, type: 3}
       propertyPath: m_LocalScale.y
       value: 0.3588506
@@ -171,39 +171,9 @@ PrefabInstance:
     - target: {fileID: 8397602468263939609, guid: 9db52d0e566814945bb83e0b24200d6f, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: bec0ec21b1da02141a2abf9b903df45e, type: 2}
+      objectReference: {fileID: 2100000, guid: 7877ad54e5337d5459d27c122fd8d3ba, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9db52d0e566814945bb83e0b24200d6f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8056632081069856541}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9db52d0e566814945bb83e0b24200d6f, type: 3}
---- !u!1 &864552717839360319 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9db52d0e566814945bb83e0b24200d6f, type: 3}
-  m_PrefabInstance: {fileID: 522113868770892910}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8056632081069856541
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 864552717839360319}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a0f0c3ca4988bcf4195db5cc7258d7a9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BuildingLightState
-  lightRenderer: {fileID: 0}
-  lightMaterial: {fileID: 2100000, guid: 70fd51b9819b2f54f85321e95a3a1c02, type: 2}
-  thresholdUtopia: 1
-  thresholdDistopia: -1
-  neutralColor: {r: 0.28627452, g: 0.9254902, b: 1, a: 1}
-  utopiaColor: {r: 1, g: 0.78, b: 0.35, a: 1}
-  distopiaColor: {r: 1, g: 0.05, b: 0.02, a: 1}
-  neutralStrength: 1
-  utopiaStrength: 2
-  distopiaStrength: 2.5

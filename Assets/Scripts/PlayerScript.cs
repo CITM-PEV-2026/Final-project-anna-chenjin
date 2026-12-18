@@ -5,8 +5,8 @@ using UnityEngine.InputSystem;
 public class PlayerScript : MonoBehaviour
 {
     // Parametros Natacion:
-    public float swimSpeed = 11f;
-    public float upDownSpeed = 4f;
+    public float swimSpeed = 20f;
+    public float upDownSpeed = 10f;
     public float lookSensitivity = 0.08f;
     public float gravity = -0.5f;
     public float minDistanceToGround = 0.6f; // Distancia minima para no atrevesar el suelo

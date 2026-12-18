@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8660874823395623891}
+  - component: {fileID: 8832802339378166080}
   m_Layer: 0
   m_Name: Building_1
   m_TagString: Untagged
@@ -34,6 +35,23 @@ Transform:
   - {fileID: 2577443065927158921}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8832802339378166080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5486796232289628325}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9b1f91fdc227f64780cbea773ec85fd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WorldObjectThreeState
+  neutralObj: {fileID: 1528256933966464901}
+  utopiaObj: {fileID: 246608377518708752}
+  distopiaObj: {fileID: 6120821363132921259}
+  thresholdUtopia: 1
+  thresholdDystopia: -1
 --- !u!1001 &2672201206020522787
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -100,6 +118,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7695042272345731019, guid: 5a03f543aa4af294288cc0c672854db9, type: 3}
   m_PrefabInstance: {fileID: 2672201206020522787}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6120821363132921259 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8206708951380768392, guid: 5a03f543aa4af294288cc0c672854db9, type: 3}
+  m_PrefabInstance: {fileID: 2672201206020522787}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8545461931492499495
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -161,6 +184,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3c033701f586e564db39d3be89eebddf, type: 3}
+--- !u!1 &246608377518708752 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8501588122169554999, guid: 3c033701f586e564db39d3be89eebddf, type: 3}
+  m_PrefabInstance: {fileID: 8545461931492499495}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2577443065927158921 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6148397046678826158, guid: 3c033701f586e564db39d3be89eebddf, type: 3}
@@ -227,6 +255,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7051fe4b26b64d44aa5e7b5f7688dafe, type: 3}
+--- !u!1 &1528256933966464901 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8069429201326171085, guid: 7051fe4b26b64d44aa5e7b5f7688dafe, type: 3}
+  m_PrefabInstance: {fileID: 8847649737817236552}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &3491989822070860752 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5386059630927187864, guid: 7051fe4b26b64d44aa5e7b5f7688dafe, type: 3}

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3275800389300430732}
   - component: {fileID: 3618588673544244151}
   m_Layer: 0
-  m_Name: Coral18
+  m_Name: Sponge_good
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

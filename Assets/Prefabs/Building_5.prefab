@@ -369,6 +369,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9174189032438512768}
+  - component: {fileID: 6709324027646510680}
   m_Layer: 0
   m_Name: Building_5
   m_TagString: Untagged
@@ -412,6 +413,27 @@ Transform:
   - {fileID: 8503268256569535287}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &6709324027646510680
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2296904871698451325}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 30, y: 89.99, z: 30}
+  m_Center: {x: -108.41, y: 50.8, z: -9.33}
 --- !u!1 &2368842713476989777
 GameObject:
   m_ObjectHideFlags: 0
