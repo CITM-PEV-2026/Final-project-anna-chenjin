@@ -124,28 +124,40 @@ public class PlayerScript : MonoBehaviour
 
         followCam.localRotation = Quaternion.Euler(pitch, yaw, 0);
 
-        Vector3 moveDir = transform.right * moveInput.x + transform.forward * moveInput.y;
-        moveDir *= swimSpeed;
-
-        if (swimUp) moveDir.y += upDownSpeed;
-        if (swimDown) moveDir.y -= upDownSpeed;
-
-        // Funcion para evitar recorte de jugador co el suelo
-        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, minDistanceToGround))
+        if (moveInput != Vector2.zero)
         {
-            if (hit.collider.CompareTag("Ground"))
+            float targetAngle = Mathf.Atan2(moveInput.x, moveInput.z) * Mathf.Rad2Deg + cameraTransform.eulerAngles.y;
+            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnVelocity, turnSpeed * Time.deltaTime);
+            transform.rotation = Quaternion.Euler(0f, angle, 0f);
+            Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
+        
+        
+
+            //Vector3 moveDir = transform.right * moveInput.x + transform.forward * moveInput.y;
+
+            moveDir *= swimSpeed;
+
+            if (swimUp) moveDir.y += upDownSpeed;
+            if (swimDown) moveDir.y -= upDownSpeed;
+
+            // Funcion para evitar recorte de jugador co el suelo
+            if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, minDistanceToGround))
             {
-                // Si toca el suelo deja de bajar
-                if (moveDir.y < 0)
+                if (hit.collider.CompareTag("Ground"))
                 {
-                    moveDir.y = 0;
+                    // Si toca el suelo deja de bajar
+                    if (moveDir.y < 0)
+                    {
+                        moveDir.y = 0;
+                    }
                 }
             }
-        }
-        Debug.DrawRay(transform.position, Vector3.down * minDistanceToGround, Color.red);
-        //Aplicar movimiento al Player:
-        controller.Move(moveDir * Time.deltaTime);
-        //Animacion:
+            Debug.DrawRay(transform.position, Vector3.down * minDistanceToGround, Color.red);
+            //Aplicar movimiento al Player:
+            controller.Move(moveDir * Time.deltaTime);
+            //Animacion:
         anim.SetBool("IsSwimming", moveInput.magnitude > 0.1f);
+        }
+
     }
 }

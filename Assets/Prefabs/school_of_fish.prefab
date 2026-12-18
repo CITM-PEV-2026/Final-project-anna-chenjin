@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 4588345674288532742}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0.70710677, z: 0.70710677, w: 0}
-  m_LocalPosition: {x: -0.068, y: -2.47, z: -0.15}
+  m_LocalPosition: {x: -0.068, y: -3.91, z: -0.15}
   m_LocalScale: {x: 0.07358246, y: 0.07358246, z: 0.07358246}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -44,10 +44,10 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.9339623, g: 0.82850385, b: 0.083704144, a: 1}
-  m_Intensity: 5000
-  m_Range: 55.16415
+  m_Intensity: 10000
+  m_Range: 89.65987
   m_SpotAngle: 30
-  m_InnerSpotAngle: 30
+  m_InnerSpotAngle: 24.786026
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 0
@@ -127,7 +127,7 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!1 &8609803919270566535
+--- !u!1 &7600023783809482678
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -135,46 +135,46 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 8759620732021248321}
-  - component: {fileID: 2698914492659018021}
-  - component: {fileID: 294870359215723229}
+  - component: {fileID: 1052057408218859635}
+  - component: {fileID: 2903299991156906757}
+  - component: {fileID: 7661223571397658774}
   m_Layer: 0
-  m_Name: Point Light
+  m_Name: Spot Light (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &8759620732021248321
+  m_IsActive: 1
+--- !u!4 &1052057408218859635
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8609803919270566535}
+  m_GameObject: {fileID: 7600023783809482678}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.001, y: 1.28, z: -0.059}
-  m_LocalScale: {x: 0.07163105, y: 0.07163105, z: 0.07163105}
+  m_LocalRotation: {x: 0.70710677, y: 0, z: 0, w: 0.70710677}
+  m_LocalPosition: {x: -0.068, y: 4.19, z: -0.15}
+  m_LocalScale: {x: 0.07358246, y: 0.07358246, z: 0.07358246}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 29121733846776973}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!108 &2698914492659018021
+  m_LocalEulerAnglesHint: {x: 90, y: 90, z: 90}
+--- !u!108 &2903299991156906757
 Light:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8609803919270566535}
+  m_GameObject: {fileID: 7600023783809482678}
   m_Enabled: 1
   serializedVersion: 12
-  m_Type: 2
-  m_Color: {r: 0.8679245, g: 0.7836188, b: 0.2988608, a: 1}
-  m_Intensity: 500
-  m_Range: 50
-  m_SpotAngle: 30
-  m_InnerSpotAngle: 21.80208
+  m_Type: 0
+  m_Color: {r: 0.9339623, g: 0.82850385, b: 0.083704144, a: 1}
+  m_Intensity: 5000
+  m_Range: 150
+  m_SpotAngle: 36.00483
+  m_InnerSpotAngle: 16.552567
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 0
@@ -213,7 +213,7 @@ Light:
   m_Lightmapping: 4
   m_LightShadowCasterMode: 0
   m_AreaSize: {x: 1, y: 1}
-  m_BounceIntensity: 5
+  m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
   m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
@@ -225,13 +225,13 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!114 &294870359215723229
+--- !u!114 &7661223571397658774
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8609803919270566535}
+  m_GameObject: {fileID: 7600023783809482678}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
@@ -415,10 +415,10 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 8897093224900880590, guid: 98ad2045b07e08644a5c98522ae7074c, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8759620732021248321}
+      addedObject: {fileID: 1325475042891209785}
     - targetCorrespondingSourceObject: {fileID: 8897093224900880590, guid: 98ad2045b07e08644a5c98522ae7074c, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1325475042891209785}
+      addedObject: {fileID: 1052057408218859635}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 8128668236925612103, guid: 98ad2045b07e08644a5c98522ae7074c, type: 3}
       insertIndex: -1
