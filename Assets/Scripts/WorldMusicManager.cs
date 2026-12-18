@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using System.Collections;
 
@@ -8,6 +7,10 @@ public class WorldMusicManager : MonoBehaviour
     public AudioSource normalSource;
     public AudioSource dystopiaSource;
 
+    [Header("Dystopia Volume Adjustment")]
+    [Range(0f, 1f)]
+    public float dystopiaVolumeMultiplier = 0.5f;
+
     [Header("Transition Settings")]
     public float fadeDuration = 2f;
 
@@ -15,7 +18,7 @@ public class WorldMusicManager : MonoBehaviour
     private Coroutine fadeCoroutine;
     private WorldManager worldManager;
 
-    // Save volume settings from Inspector
+    // Save volume settings
     private float normalMaxVolume;
     private float dystopiaMaxVolume;
 
@@ -38,12 +41,16 @@ public class WorldMusicManager : MonoBehaviour
         // Listen to world state changes
         worldManager.OnWorldStateChanged += HandleWorldStateChanged;
 
-        // Save volume settings from Inspector
+        // Read volume settings from Inspector
         normalMaxVolume = normalSource.volume;
-        dystopiaMaxVolume = dystopiaSource.volume;
 
-        // Set initial music according to current world
-        if (worldManager.CurrentWorldType == WorldManager.WorldType.Dystopia)
+        // Reduce Dystopia music volume
+        dystopiaMaxVolume =
+            dystopiaSource.volume * dystopiaVolumeMultiplier;
+
+        // Set initial music
+        if (worldManager.CurrentWorldType ==
+            WorldManager.WorldType.Dystopia)
         {
             currentSource = dystopiaSource;
         }
@@ -62,14 +69,14 @@ public class WorldMusicManager : MonoBehaviour
         normalSource.spatialBlend = 0f;
         dystopiaSource.spatialBlend = 0f;
 
-        // Stop both tracks first
+        // Stop both tracks
         normalSource.Stop();
         dystopiaSource.Stop();
 
         normalSource.volume = 0f;
         dystopiaSource.volume = 0f;
 
-        // Play initial music with Inspector volume
+        // Play initial music
         currentSource.volume = GetTargetVolume(currentSource);
         currentSource.Play();
 
@@ -81,7 +88,8 @@ public class WorldMusicManager : MonoBehaviour
     {
         AudioSource targetSource;
 
-        if (worldManager.CurrentWorldType == WorldManager.WorldType.Dystopia)
+        if (worldManager.CurrentWorldType ==
+            WorldManager.WorldType.Dystopia)
         {
             targetSource = dystopiaSource;
         }
@@ -146,7 +154,7 @@ public class WorldMusicManager : MonoBehaviour
         fadeCoroutine = null;
     }
 
-    // Get volume from Inspector settings
+    // Get target volume
     private float GetTargetVolume(AudioSource source)
     {
         if (source == normalSource)
@@ -163,3 +171,4 @@ public class WorldMusicManager : MonoBehaviour
         }
     }
 }
+
